@@ -557,7 +557,8 @@
       showMessage('집을 지나쳤어요! 카드를 줄여 보세요', true);
     } else {
       sfx('nearly');
-      showMessage('조금만 더! 집까지 가려면 카드를 고치거나 더 놓아요', true);
+      const distance=Math.abs(state.pos[0]-lv.home[0])+Math.abs(state.pos[1]-lv.home[1]);
+      showMessage('집까지 적어도 '+distance+'칸 남았어요. 장애물을 피해 카드를 놓아 보세요.', true);
     }
     state.stepIndex = null;
   }
